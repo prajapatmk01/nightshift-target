@@ -1,0 +1,13 @@
+{
+  "name": "linkcheck",
+  "version": "0.1.0",
+  "description": "Markdown link checker CLI (Night Shift target repo)",
+  "type": "module",
+  "bin": { "linkcheck": "src/cli.js" },
+  "scripts": {
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

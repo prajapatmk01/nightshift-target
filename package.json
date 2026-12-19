@@ -3,11 +3,18 @@
   "version": "0.1.0",
   "description": "Markdown link checker CLI (Night Shift target repo)",
   "type": "module",
-  "bin": { "linkcheck": "src/cli.js" },
+  "bin": {
+    "linkcheck": "src/cli.js"
+  },
   "scripts": {
     "test": "node --test",
     "coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info"
   },
-  "engines": { "node": ">=22" },
-  "license": "Apache-2.0"
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "lodash": "^4.17.15"
+  }
 }

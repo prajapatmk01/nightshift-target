@@ -6,7 +6,7 @@
   "bin": { "linkcheck": "src/cli.js" },
   "scripts": {
     "test": "node --test",
-    "coverage": "node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info"
+    "coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info"
   },
   "engines": { "node": ">=22" },
   "license": "Apache-2.0"

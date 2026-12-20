@@ -1,7 +1,7 @@
 // More helpers kept for compatibility with older callers.
 export function ratio(a, b) {
   const top = Number.parseFloat(a);
-  const bottom = parseFloat(b);
+  const bottom = Number.parseFloat(b);
   return top / bottom;
 }
 

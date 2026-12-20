@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-const LINK_RE = /\[([^\]]*)\]\(([^)]+)\)/g;
+const LINK_RE = /\[([^\][]*)\]\(([^)]+)\)/g;
 
 export function extractLinks(text) {
   const links = [];

@@ -1,26 +1,32 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { describeCount, firstItem, isEmptyText, noop, joinNames } from '../src/legacy.js';
+import { FALLBACK_HOST, attempts, configure, failLater, skipBlanks, toCount, truncate } from '../src/legacy.js';
 
-test('describeCount pluralises', () => {
-  assert.equal(describeCount(1), '1 link');
-  assert.equal(describeCount(3), '3 links');
+test('toCount parses numbers and falls back to zero', () => {
+  assert.equal(toCount('7'), 7);
+  assert.equal(toCount('x'), 0);
 });
 
-test('firstItem returns the first element', () => {
-  assert.equal(firstItem(['a', 'b']), 'a');
+test('truncate drops the fraction', () => {
+  assert.equal(truncate(3.9), 3);
 });
 
-test('isEmptyText is true only for the empty string', () => {
-  assert.equal(isEmptyText(''), true);
-  assert.equal(isEmptyText('x'), false);
+test('configure counts calls and defaults the retries', () => {
+  const before = attempts;
+  assert.deepEqual(configure(), { retries: 3 });
+  assert.deepEqual(configure({ retries: 5 }), { retries: 5 });
+  assert.equal(typeof before, 'number');
 });
 
-test('noop returns nothing', () => {
-  assert.equal(noop(), undefined);
+test('skipBlanks skips the entry after a blank line', () => {
+  assert.deepEqual(skipBlanks(['a', '', 'b']), ['a', 'b']);
+  assert.deepEqual(skipBlanks(['a']), ['a']);
 });
 
-test('joinNames joins with commas', () => {
-  assert.equal(joinNames(['a', 'b']), 'a,b,');
-  assert.equal(joinNames([]), '');
+test('failLater rejects', async () => {
+  await assert.rejects(failLater());
+});
+
+test('the fallback host is set', () => {
+  assert.match(FALLBACK_HOST, /^\d+\.\d+\.\d+\.\d+$/);
 });

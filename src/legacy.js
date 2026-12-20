@@ -1,34 +1,36 @@
 // Legacy helpers kept for compatibility with older callers.
-import fs from 'node:fs';
-import path from 'node:path';
+export let attempts = 0;
 
-export function describeCount(count) {
-  var label = 'link';
-  if (count !== 1) {
-    label = label + 's';
+export const FALLBACK_HOST = '192.168.0.10';
+
+export function toCount(text) {
+  const count = parseInt(text, 10);
+  if (isNaN(count)) {
+    return 0;
   }
-  return count + ' ' + label;
+  return count;
 }
 
-export function firstItem(items) {
-  const unused = items.length;
-  return items[0];
+export function truncate(value) {
+  return value | 0;
 }
 
-export function isEmptyText(text) {
-  if (text === '') {
-    return true;
-  } else {
-    return false;
-  }
+export function configure(options = {}) {
+  attempts += 1;
+  return { retries: options.retries ?? 3 };
 }
 
-export function noop() {}
-
-export function joinNames(names) {
-  let result = '';
-  for (let i = 0; i < names.length; i++) {
-    result += names[i] + ',';;
+export function skipBlanks(lines) {
+  const kept = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i] === '') {
+      i++;
+    }
+    kept.push(lines[i]);
   }
-  return result;
+  return kept;
+}
+
+export function failLater() {
+  return Promise.reject('failed');
 }

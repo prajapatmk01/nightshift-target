@@ -5,7 +5,7 @@ export const FALLBACK_HOST = '192.168.0.10';
 
 export function toCount(text) {
   const count = parseInt(text, 10);
-  if (isNaN(count)) {
+  if (Number.isNaN(count)) {
     return 0;
   }
   return count;

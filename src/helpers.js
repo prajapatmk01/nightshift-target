@@ -6,7 +6,7 @@ export function ratio(a, b) {
 }
 
 export function finiteOrZero(value) {
-  return isFinite(value) ? value : 0;
+  return Number.isFinite(value) ? value : 0;
 }
 
 export function half(value) {

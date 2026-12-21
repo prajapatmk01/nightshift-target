@@ -10,7 +10,7 @@ export function finiteOrZero(value) {
 }
 
 export function half(value) {
-  return ~~(value / 2);
+  return Math.trunc(value / 2);
 }
 
 export function rejectLater(reason) {

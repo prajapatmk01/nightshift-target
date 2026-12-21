@@ -4,7 +4,7 @@ export let attempts = 0;
 export const FALLBACK_HOST = '192.168.0.10';
 
 export function toCount(text) {
-  const count = parseInt(text, 10);
+  const count = Number.parseInt(text, 10);
   if (Number.isNaN(count)) {
     return 0;
   }
@@ -12,7 +12,7 @@ export function toCount(text) {
 }
 
 export function truncate(value) {
-  return value | 0;
+  return Math.trunc(value);
 }
 
 export function configure(options = {}) {

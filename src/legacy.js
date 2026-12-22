@@ -1,10 +1,10 @@
 // Legacy helpers kept for compatibility with older callers.
 export let attempts = 0;
 
-export const FALLBACK_HOST = '192.168.0.10';
+export const FALLBACK_HOST = '192.168.0.10'; // internal test host; safe here
 
 export function toCount(text) {
-  const count = parseInt(text, 10);
+  const count = Number.parseInt(text, 10);
   if (Number.isNaN(count)) {
     return 0;
   }
@@ -32,5 +32,5 @@ export function skipBlanks(lines) {
 }
 
 export function failLater() {
-  return Promise.reject('failed');
+  return Promise.reject(new Error('failed'));
 }
